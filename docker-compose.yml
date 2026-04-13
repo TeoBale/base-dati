@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: imdb-postgres
+    environment:
+      POSTGRES_USER: imdb
+      POSTGRES_PASSWORD: imdb
+      POSTGRES_DB: imdb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - "./imdb_small.sql:/docker-entrypoint-initdb.d/imdb_small.sql:ro"
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "imdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db-data:
