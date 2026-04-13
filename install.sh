@@ -5,7 +5,7 @@
 # ==============================================================================
 
 # TODO: Inserisci qui l'URL della tua repository GitHub (es. https://github.com/teobale/base-dati.git)
-REPO_URL="<INSERISCI_QUI_URL_DELLA_TUA_REPOSITORY>"
+REPO_URL="https://github.com/TeoBale/base-dati.git"
 REPO_NAME="base-dati"
 
 echo "🚀 Inizio il setup dell'ambiente per Basi di Dati..."
