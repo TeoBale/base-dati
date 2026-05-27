@@ -9,7 +9,7 @@ services:
       POSTGRES_DB: imdb
     volumes:
       - db-data:/var/lib/postgresql/data
-      - "./imdb_small.sql:/docker-entrypoint-initdb.d/imdb_small.sql:ro"
+      - "./imdb.sql:/docker-entrypoint-initdb.d/imdb.sql:ro"
     ports:
       - "5432:5432"
     restart: unless-stopped

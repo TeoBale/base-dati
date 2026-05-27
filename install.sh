@@ -14,7 +14,7 @@ echo "🚀 Inizio il setup dell'ambiente per Basi di Dati..."
 if ! command -v brew &> /dev/null; then
     echo "🍺 Homebrew non trovato. Installazione in corso..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    
+
     # Aggiungi Homebrew al PATH (necessario per Apple Silicon)
     if [ -d "/opt/homebrew/bin" ]; then
         echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
@@ -24,21 +24,24 @@ else
     echo "✅ Homebrew è già installato."
 fi
 
-# 2. Installa Docker tramite Homebrew
-if ! command -v docker &> /dev/null; then
-    echo "🐳 Installazione di Docker..."
+# 2. Installa Docker tramite Homebrew (se non presente)
+if ! command -v docker &> /dev/null && [ ! -d "/Applications/Docker.app" ]; then
+    echo "🐳 Docker non trovato. Installazione in corso..."
     brew install --cask docker
-    
-    echo "⚠️  ATTENZIONE: Avvio Docker. Per favore, accetta i termini di servizio (se richiesto) e attendi che il motore si avvii."
+else
+    echo "✅ Docker è già installato."
+fi
+
+# Assicurati che Docker sia in esecuzione
+if ! docker system info > /dev/null 2>&1; then
+    echo "🚀 Avvio di Docker Desktop..."
     open -a Docker
-    
+
     echo "⏳ In attesa che il demone di Docker sia pronto (potrebbe richiedere qualche istante)..."
     while ! docker system info > /dev/null 2>&1; do
       sleep 2
     done
     echo "✅ Docker è pronto!"
-else
-    echo "✅ Docker è già installato."
 fi
 
 # 3. Clona la repository in locale e naviga all'interno
@@ -55,9 +58,9 @@ fi
 echo "🛠️  Avvio del database tramite Docker Compose (creazione e popolamento)..."
 docker compose up -d
 
-# 5. Installa DBeaver con Homebrew
-if ! brew list --cask dbeaver-community &> /dev/null; then
-    echo "🐿️  Installazione di DBeaver Community..."
+# 5. Installa DBeaver con Homebrew (se non presente)
+if ! brew list --cask dbeaver-community &> /dev/null && [ ! -d "/Applications/DBeaver.app" ]; then
+    echo "🐿️  DBeaver Community non trovato. Installazione in corso..."
     brew install --cask dbeaver-community
 else
     echo "✅ DBeaver Community è già installato."
